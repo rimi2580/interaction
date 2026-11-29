@@ -9,6 +9,7 @@ body {
 main {
     min-height: 10494px;
     background: linear-gradient(to bottom, #000000 23%, #ffffff 62%);
+    overflow: hidden;
 }
 
 /* 푸터 */
@@ -24,7 +25,7 @@ footer {
     align-items: center;
 
     margin: 20px 30px;
-    padding: 8px 30px;
+    padding: 8px 80px 8px 30px;
 
     border: 1px solid white;
     border-radius: 15px;
@@ -52,7 +53,18 @@ footer {
 
 /* BOARDING */
 .header-right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
     font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* BOARDING 화살표 */
+.header-right img {
+    width: 26px;
+    height: 26px;
 }
 
 /* PC에서 모바일 메뉴 숨기기 */
@@ -403,6 +415,408 @@ footer {
     display: none;
 }
 
+/* VANCOUVER 1 앨범 소개 섹션 */
+.album-one {
+    margin-top: 273px;
+    margin-left: 9.27%;
+    position: relative;
+}
+
+/* VANCOUVER 1 앨범 정보 영역 */
+.album-info {
+    width: 932px;
+}
+
+/* VANCOUVER 도트 제목 */
+.album-title {
+    display: block;
+    width: 611px;
+    height: auto;
+}
+
+/* 발매 연도와 별 배치 */
+.album-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 41px;
+}
+
+/* 발매 연도 배지 */
+.album-year {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 37px;
+    border-radius: 30px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    background: rgba(255, 224, 95, 0.21);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-sizing: border-box;
+}
+
+/* 별 아이콘 배치 */
+.album-stars {
+    display: flex;
+    gap: 6px;
+}
+
+/* 별 아이콘 크기 */
+.album-stars img {
+    width: 30px;
+    height: 30px;
+}
+
+/* PC에서 달력 아이콘 숨기기 */
+.album-calendar {
+    display: none;
+}
+
+/* 앨범 설명 영역 */
+.album-description {
+    width: 686px;
+    margin-top: 71px;
+    font-family: "Pretendard Variable", sans-serif;
+    font-size: 21px;
+    line-height: 1.68;
+    color: #ffffff;
+}
+
+/* 수록 앨범 설명 */
+.album-name {
+    font-weight: 600;
+    margin: 0;
+}
+
+/* 곡 소개 */
+.album-story {
+    font-weight: 500;
+    margin: 31px 0 0;
+}
+
+/* Playing 버튼 */
+.playing-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+
+    width: 170px;
+    height: 69px;
+    margin-top: 307px;
+    border-radius: 41px;
+
+    font-family: "Pretendard Variable", sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-sizing: border-box;
+
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+/* Playing 버튼 화살표 */
+.playing-button img {
+    width: 30px;
+    height: 30px;
+}
+
+/* Playing 버튼 Hover 효과 */
+.playing-button:hover {
+    background: rgba(255, 224, 95, 0.26);
+}
+
+/* 앨범 이미지 전체 영역 */
+.album-visual {
+    position: absolute;
+    width: 1016px;
+    height: 731px;
+    top: 137px;
+    right: 5px;
+}
+
+/* LP 원판 */
+.album-lp {
+    position: absolute;
+    width: 675px;
+    height: 675px;
+    top: 0;
+    left: 35px;
+    z-index: 1;
+    transition: left 0.5s ease;
+}
+
+/* 앨범에 마우스를 올렸을 때 LP 이동 */
+.album-visual:hover .album-lp {
+    left: -65px;
+}
+
+/* LP 회전 애니메이션 */
+@keyframes lp-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* LP 회전 설정 */
+.album-lp {
+    animation: lp-rotate 8s linear infinite;
+    animation-play-state: paused;
+}
+
+/* 마우스를 올렸을 때 LP 회전 */
+.album-visual:hover .album-lp {
+    animation-play-state: running;
+}
+
+
+/* 앨범 커버 */
+.album-cover {
+    position: absolute;
+    width: 512px;
+    height: 558px;
+    top: 55.26px;
+    left: 353.26px;
+    z-index: 2;
+}
+
+/* 앨범 장식 그래픽 */
+.album-ornament {
+    position: absolute;
+    width: 590px;
+    height: 726px;
+    top: 5px;
+    left: 426px;
+    z-index: 3;
+}
+
+/* 관련 음악 섹션 */
+.related-tracks {
+    margin-top: 245px;
+    margin-left: 0;
+}
+
+/* 관련 음악 제목과 설명 위치 */
+.related-header {
+    margin-left: 6.51%;
+}
+
+/* RELATED TRACKS 제목 */
+.related-header h2 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 76px;
+    font-weight: 500;
+    margin: 0 0 34px;
+}
+
+/* 관련 음악 설명 */
+.related-header p {
+    font-family: "Pretendard Variable", sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.489;
+    margin: 0;
+}
+
+/* 관련 음악 카드 표시 영역 */
+.track-window {
+    overflow: hidden;
+    margin-top: 91px;
+}
+
+/* 관련 음악 카드 목록 */
+.track-list {
+    display: flex;
+    gap: 97px;
+    width: max-content;
+    padding-right: 97px;
+    animation: track-slide 40s linear infinite;
+}
+
+/* 관련 음악 카드 자동 이동 */
+@keyframes track-slide {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* 마우스를 올리면 이동 멈추기 */
+.track-window:hover .track-list {
+    animation-play-state: paused;
+}
+
+/* 관련 음악 카드 */
+.track-card {
+    width: 433px;
+    height: 621px;
+    border-radius: 65px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    padding-top: 27px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+/* 앨범 커버 이미지 */
+.track-cover {
+    display: block;
+    width: 364px;
+    height: 364px;
+    object-fit: cover;
+    border-radius: 46px;
+    margin: 0 auto;
+}
+
+/* 곡 제목과 설명 영역 */
+.track-info {
+    width: 335px;
+    margin: 40px auto 0;
+    font-family: "Pretendard Variable", sans-serif;
+    color: #000000;
+}
+
+/* 곡 제목 */
+.track-info h3 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* 곡 설명 */
+.track-info p {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.545;
+    margin: 16px 0 0;
+    letter-spacing: -0.5px;
+}
+
+/* 카드 Hover 효과 */
+.track-card:hover {
+    background: rgba(255, 224, 95, 0.19);
+}
+
+/* VANCOUVER 2 앨범 소개 섹션 */
+.album-two {
+    margin-top: 342px;
+    margin-left: 8.96%;
+    position: relative;
+}
+
+/* VANCOUVER 2 도트 제목 */
+.album-title2 {
+    display: block;
+    width: 679.34px;
+    height: auto;
+}
+
+/* VANCOUVER 2 도트 지구본 */
+.album-earth {
+    position: absolute;
+    width: 1201px;
+    height: auto;
+    top: -411px;
+    left: 547px;
+}
+
+/* VANCOUVER 2 사운드 웨이브 */
+.album-wave {
+    position: absolute;
+    width: 763px;
+    height: auto;
+    top: 323px;
+    left: -172px;
+}
+
+/* VANCOUVER 2 위치 핀 */
+.album-pin {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    top: 284px;
+    left: 858px;
+    z-index: 3;
+    animation: pin-float 2.4s ease-in-out infinite;
+}
+
+/* 위치 핀 상하 움직임 */
+@keyframes pin-float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* VANCOUVER 2 원형 파동 그래픽 */
+.album-ripple {
+    position: absolute;
+    width: 828px;
+    height: auto;
+    top: 167px;
+    left: 609px;
+    z-index: 2;
+}
+
+/* VANCOUVER 2 Glass 앨범 카드 */
+.album-card2 {
+    position: absolute;
+    width: 267px;
+    height: 335px;
+    top: 434px;
+    left: 645px;
+    border-radius: 26px;
+    background: rgba(255, 224, 95, 0.33);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 4px 4px 14.4px 1px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+    padding-top: 26px;
+    z-index: 4;
+}
+
+/* VANCOUVER 2 앨범 커버 사진 */
+.album-cover2 {
+    display: block;
+    width: 210px;
+    height: 210px;
+    border-radius: 11px;
+    object-fit: cover;
+    margin: 0 auto;
+}
+
+/* VANCOUVER 2 Playing 버튼 */
+.album-card2 .playing-button {
+    margin: 12px auto 0;
+}
 
 /* ==================== */
 /* 모바일 반응형 디자인 */
@@ -633,6 +1047,202 @@ footer {
     /* 모바일 설명 문구 기본 여백 제거 */
     .boarding-description-mo p {
         margin: 0;
+    }
+
+    /* 모바일 VANCOUVER 1 앨범 소개 섹션 */
+    .album-one {
+        margin-top: 71px;
+        margin-left: 22px;
+        margin-right: 22px;
+    }
+
+    /* 모바일 앨범 정보 영역 */
+    .album-info {
+        width: 100%;
+    }
+
+    /* 모바일 VANCOUVER 도트 제목 */
+    .album-title {
+        width: 200.65px;
+        height: auto;
+    }
+
+    /* 모바일 발매 연도 영역 */
+    .album-meta {
+        margin-top: 16px;
+        gap: 8px;
+    }
+
+    /* 모바일 달력 아이콘 */
+    .album-calendar {
+        display: block;
+        width: 18px;
+        height: 18px;
+    }
+
+    /* 모바일 발매 연도 */
+    .album-year {
+        width: auto;
+        height: auto;
+        font-size: 13px;
+        font-weight: 400;
+        background: none;
+        backdrop-filter: none;
+        border: none;
+    }
+
+    /* 모바일 별 아이콘 숨기기 */
+    .album-stars {
+        display: none;
+    }
+
+    /* 모바일 앨범 이미지 전체 영역 */
+    .album-visual {
+        position: relative;
+        width: 334px;
+        height: 247px;
+        top: auto;
+        right: auto;
+        margin: 20px auto 0;
+    }
+
+    /* 모바일 LP 원판 */
+    .album-lp {
+        width: 228.5px;
+        height: 228.5px;
+        top: 4px;
+        left: 1px;
+    }
+
+    /* 모바일 앨범 커버 */
+    .album-cover {
+        width: 186px;
+        height: 184px;
+        top: 27px;
+        left: 116px;
+    }
+
+    /* 모바일 앨범 장식 그래픽 */
+    .album-ornament {
+        width: 193px;
+        height: 237px;
+        top: 10px;
+        left: 141px;
+    }
+
+    /* 모바일 LP 자동 회전 */
+    .album-lp {
+        animation: lp-rotate 12s linear infinite;
+        animation-play-state: running;
+    }
+
+    /* 모바일 LP 위치 고정 */
+    .album-visual:hover .album-lp {
+        left: 1px;
+        animation-play-state: running;
+    }
+
+    /* 모바일 Playing 버튼 숨기기 */
+    .playing-button {
+        display: none;
+    }
+
+    /* 모바일 앨범 설명 영역 */
+    .album-description {
+        width: 313px;
+        max-width: 100%;
+        margin-top: 20px;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    /* 모바일 수록 앨범 */
+    .album-name {
+        font-weight: 400;
+        margin: 0;
+    }
+
+    /* 모바일 곡 소개 */
+    .album-story {
+        width: 223px;
+        font-weight: 300;
+        margin: 4px 0 0;
+    }
+
+    /* 모바일 관련 음악 섹션 */
+    .related-tracks {
+        margin-top: 72px;
+        margin-left: 0;
+    }
+
+    /* 모바일 관련 음악 제목 영역 */
+    .related-header {
+        margin-left: 20px;
+    }
+
+    /* 모바일 RELATED TRACKS 제목 */
+    .related-header h2 {
+        font-size: 28px;
+        font-weight: 500;
+        margin: 0 0 9px;
+    }
+
+    /* 모바일 관련 음악 설명 */
+    .related-header p {
+        font-size: 10px;
+        font-weight: 400;
+        line-height: 1.826;
+    }
+
+    /* 모바일 카드 영역 위치 */
+    .track-window {
+        margin-top: 52px;
+    }
+
+    /* 모바일 카드 목록 */
+    .track-list {
+        gap: 15px;
+        padding-right: 15px;
+    }
+
+    /* 모바일 관련 음악 카드 */
+    .track-card {
+        width: 121px;
+        height: 147px;
+        border-radius: 12px;
+        padding-top: 5px;
+        background: rgba(255, 255, 255, 0.27);
+    }
+
+    /* 모바일 앨범 커버 */
+    .track-cover {
+        width: 104px;
+        height: 104px;
+        border-radius: 9px;
+    }
+
+    /* 모바일 곡 정보 영역 */
+    .track-info {
+        width: 104px;
+        margin: 11px auto 0;
+        text-align: center;
+    }
+
+    /* 모바일 곡 제목 */
+    .track-info h3 {
+        font-size: 11px;
+        font-weight: 200;
+        color: rgba(255, 255, 255, 0.74);
+    }
+
+    /* 모바일 곡 설명 숨기기 */
+    .track-info p {
+        display: none;
+    }
+
+    /* 모바일 카드 호버 색상 변경 방지 */
+    .track-card:hover {
+        background: rgba(255, 255, 255, 0.27);
     }
 
 }
