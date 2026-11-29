@@ -26,6 +26,10 @@
         <div class="header-right">
             <span>BOARDING ↗</span>
         </div>
+
+        <!-- 모바일 햄버거 메뉴 -->
+        <img class="mobile-menu" src="images/menu-icon.png" alt="메뉴">
+
     </header>
     <main>
         <section class="departures">
@@ -41,19 +45,83 @@
 
             <!-- 전광판 목록 -->
             <div class="flight-list">
-                <img src="images/flight-list.png" alt="밴쿠버 출발 전광판">
+
+                <!-- PC 전광판 이미지 -->
+                <img class="flight-pc" src="images/flight-list.png" alt="밴쿠버 출발 전광판">
+
+                <!-- 모바일 전광판 이미지 -->
+                <img class="flight-mo" src="images/flight-list-mo.png" alt="밴쿠버 모바일 출발 전광판">
+
             </div>
         </section>
+
         <!-- 탑승권 섹션 -->
         <section class="boarding">
 
+            <!-- 탑승권 선택 상태 -->
+            <input type="radio" name="ticket" id="ticket1" checked>
+            <input type="radio" name="ticket" id="ticket2">
+            <input type="radio" name="ticket" id="ticket3">
+
+            <!-- VANCOUVER 배경 장식 -->
+            <img class="vancouver-bg-left" src="images/vancouver-bg.png" alt="">
+            <img class="vancouver-bg-right" src="images/vancouver-bg.png" alt="">
+
+            <!-- 모바일 탑승권 배경 장식 -->
+            <img class="boarding-ornament" src="images/ornament.png" alt="">
+
+            <!-- 탑승권 제목 -->
             <div class="boarding-title">
                 <p>READY TO BOARD?</p>
-                <h2>VANCOUVER</h2>
+                <h2 class="title-first">VANCOUVER</h2>
+                <h2 class="title-second">VANCOUVER 2</h2>
+                <h2 class="title-third">VANCOUVER 3</h2>
             </div>
-            <!-- 탑승권 이미지 -->
+
             <div class="ticket-image">
-                <img src="images/boarding-ticket.png" alt="밴쿠버행 탑승권">
+                <!-- 왼쪽 화살표 -->
+                <label for="ticket3" class="prev-first">
+                    <img class="arrow-left" src="images/arrow-right.png" alt="왼쪽 화살표">
+                </label>
+
+                <label for="ticket1" class="prev-second">
+                    <img class="arrow-left" src="images/arrow-right.png" alt="왼쪽 화살표">
+                </label>
+
+                <label for="ticket2" class="prev-third">
+                    <img class="arrow-left" src="images/arrow-right.png" alt="왼쪽 화살표">
+                </label>
+
+                <!-- 탑승권 이미지 3종 -->
+                <img class="ticket-first" src="images/boarding-ticket.png" alt="밴쿠버 1 탑승권">
+                <img class="ticket-second" src="images/boarding-ticket2.png" alt="밴쿠버 2 탑승권">
+                <img class="ticket-third" src="images/boarding-ticket3.png" alt="밴쿠버 3 탑승권">
+
+                <!-- 오른쪽 화살표 -->
+                <label for="ticket2" class="next-first">
+                    <img class="arrow-right" src="images/arrow-right.png" alt="오른쪽 화살표">
+                </label>
+
+                <label for="ticket3" class="next-second">
+                    <img class="arrow-right" src="images/arrow-right.png" alt="오른쪽 화살표">
+                </label>
+
+                <label for="ticket1" class="next-third">
+                    <img class="arrow-right" src="images/arrow-right.png" alt="오른쪽 화살표">
+                </label>
+            </div>
+
+            <!-- 페이지 표시 동그라미 -->
+            <div class="ticket-dots">
+                <span class="dot dot-first"></span>
+                <span class="dot dot-second"></span>
+                <span class="dot dot-third"></span>
+            </div>
+
+            <!-- 탑승권 하단 설명 -->
+            <div class="boarding-description">
+                <p class="description-text">당신의 목적지는 어디인가요?</p>
+                <p class="description-text">좌우 화살표를 눌러 원하는 목적지를 선택하고, 새로운 여정을 시작해 보세요.</p>
             </div>
 
         </section>

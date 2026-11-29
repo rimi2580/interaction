@@ -2,6 +2,19 @@ body {
     font-family: "Pretendard Variable", sans-serif;
     background: black;
     color: white;
+    margin: 0;
+}
+
+/* 전체 본문 배경 */
+main {
+    min-height: 10494px;
+    background: linear-gradient(to bottom, #000000 23%, #ffffff 62%);
+}
+
+/* 푸터 */
+footer {
+    min-height: 496px;
+    background-color: black;
 }
 
 /* 헤더 전체 */
@@ -15,6 +28,11 @@ body {
 
     border: 1px solid white;
     border-radius: 15px;
+
+    position: sticky;
+    top: 20px;
+    z-index: 100;
+    background-color: black;
 }
 
 /* YVR 로고 */
@@ -27,8 +45,9 @@ body {
 /* 가운데 메뉴 */
 .header-nav {
     display: flex;
-    gap: 40px;
+    gap: 71px;
     font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 20px;
 }
 
 /* BOARDING */
@@ -36,28 +55,33 @@ body {
     font-family: "Helvetica Neue", Arial, sans-serif;
 }
 
+/* PC에서 모바일 메뉴 숨기기 */
+.mobile-menu {
+    display: none;
+}
+
 /* Departures 영역 */
 .departures {
-    margin: 120px 8%;
+    margin: 180px 8% 120px;
 }
 
 /* 비행기 아이콘 + 제목 */
 .departures-title {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 19px;
 }
 
 /* 비행기 아이콘 */
 .departures-title img {
-    width: 52px;
-    height: 52px;
+    width: 72px;
+    height: 72px;
 }
 
 /* Departures 제목 */
 .departures-title h2 {
     font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: 36px;
+    font-size: 48px;
     margin: 0;
 }
 
@@ -65,10 +89,12 @@ body {
 .flight-labels {
     display: flex;
     align-items: center;
-    margin-top: 70px;
+    margin-top: 98px;
     font-family: "Helvetica Neue", Arial, sans-serif;
-    font-size: 22px;
+    font-size: 30px;
     font-weight: bold;
+    width: 1580px;
+    max-width: 100%;
 }
 
 /* Time */
@@ -88,19 +114,83 @@ body {
 
 /* 전광판 이미지 */
 .flight-list {
-    margin-top: 30px;
     width: 100%;
+    margin-top: 65px;
 }
 
 .flight-list img {
     display: block;
-    width: 100%;
+    width: 1580px;
+    max-width: 100%;
     height: auto;
+}
+
+/* PC에서 모바일 전광판 숨기기 */
+.flight-list .flight-mo {
+    display: none;
 }
 
 /* 탑승권 섹션 */
 .boarding {
     margin-top: 200px;
+    position: relative;
+    z-index: 0;
+}
+
+/* 탑승권 선택 버튼 숨기기 */
+#ticket1,
+#ticket2,
+#ticket3 {
+    display: none;
+}
+
+/* 탑승권 이미지 3개 기본 숨김 */
+.ticket-first,
+.ticket-second,
+.ticket-third {
+    display: none;
+}
+
+/* 선택된 탑승권만 표시 */
+#ticket1:checked~.ticket-image .ticket-first {
+    display: block;
+}
+
+#ticket2:checked~.ticket-image .ticket-second {
+    display: block;
+}
+
+#ticket3:checked~.ticket-image .ticket-third {
+    display: block;
+}
+
+
+
+/* VANCOUVER 배경 장식 공통 설정 */
+.vancouver-bg-left,
+.vancouver-bg-right {
+    position: absolute;
+    width: 1041.5px;
+    height: auto;
+    z-index: -1;
+    opacity: 0.7;
+}
+
+/* 왼쪽 VANCOUVER 장식 위치 */
+.vancouver-bg-left {
+    top: 60px;
+    left: 0;
+}
+
+/* 오른쪽 VANCOUVER 장식 위치 */
+.vancouver-bg-right {
+    top: 670px;
+    right: 0;
+}
+
+/* PC에서 모바일 배경 장식 숨기기 */
+.boarding-ornament {
+    display: none;
 }
 
 /* READY TO BOARD + VANCOUVER */
@@ -127,10 +217,328 @@ body {
 .ticket-image {
     display: flex;
     justify-content: center;
-    margin-top: 60px;
+    margin-top: 59px;
+    gap: 150px;
 }
 
 .ticket-image img {
-    width: 350px;
-    height: auto;
+    width: 581px;
+    height: 577px;
+}
+
+.ticket-image .arrow-left,
+.ticket-image .arrow-right {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    align-self: center;
+}
+
+.arrow-left {
+    transform: rotate(180deg);
+}
+
+/* 오른쪽 화살표 공통 설정 */
+.next-first,
+.next-second,
+.next-third {
+    align-self: center;
+    display: none;
+}
+
+/* 현재 티켓에 맞는 오른쪽 화살표 표시 */
+#ticket1:checked~.ticket-image .next-first {
+    display: block;
+}
+
+#ticket2:checked~.ticket-image .next-second {
+    display: block;
+}
+
+#ticket3:checked~.ticket-image .next-third {
+    display: block;
+}
+
+/* 왼쪽 화살표 공통 설정 */
+.prev-first,
+.prev-second,
+.prev-third {
+    align-self: center;
+    display: none;
+}
+
+/* 현재 티켓에 맞는 왼쪽 화살표 표시 */
+#ticket1:checked~.ticket-image .prev-first {
+    display: block;
+}
+
+#ticket2:checked~.ticket-image .prev-second {
+    display: block;
+}
+
+#ticket3:checked~.ticket-image .prev-third {
+    display: block;
+}
+
+/* 탑승권 제목 기본 숨김 */
+.title-first,
+.title-second,
+.title-third {
+    display: none;
+}
+
+/* 선택된 탑승권의 제목 표시 */
+#ticket1:checked~.boarding-title .title-first {
+    display: block;
+}
+
+#ticket2:checked~.boarding-title .title-second {
+    display: block;
+}
+
+#ticket3:checked~.boarding-title .title-third {
+    display: block;
+}
+
+
+
+/* 페이지 표시 동그라미 */
+.ticket-dots {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    margin-top: 61px;
+    opacity: 0.52;
+}
+
+/* 동그라미 공통 모양 */
+.dot {
+    border-radius: 50%;
+}
+
+/* 탑승권 동그라미 크기와 색상 */
+.ticket-dots .dot {
+    width: 17px;
+    height: 17px;
+    border: 4px solid #ffffff;
+    box-sizing: border-box;
+}
+
+/* 선택된 탑승권의 동그라미 색상 */
+#ticket1:checked~.ticket-dots .dot-first {
+    background-color: #ffffff;
+}
+
+#ticket2:checked~.ticket-dots .dot-second {
+    background-color: #ffffff;
+}
+
+#ticket3:checked~.ticket-dots .dot-third {
+    background-color: #ffffff;
+}
+
+/* 탑승권 하단 설명 문구 */
+.boarding-description {
+    width: 760px;
+    max-width: 100%;
+    margin: 59px auto 0;
+    text-align: center;
+    font-family: "Pretendard Variable", sans-serif;
+    font-size: 22px;
+    font-weight: 100;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+/* 설명 문구 기본 여백 제거 */
+.description-text {
+    margin: 0;
+}
+
+
+/* ==================== */
+/* 모바일 반응형 디자인 */
+/* ==================== */
+
+@media (max-width: 768px) {
+
+    /* 모바일 전체 본문 배경 */
+    main {
+        min-height: 3939px;
+        background: linear-gradient(to bottom, #000000 43%, #ffffff 72%);
+        overflow: hidden;
+    }
+
+    /* 모바일 푸터 */
+    footer {
+        min-height: 387px;
+    }
+
+    /* 모바일에서 PC 메뉴 숨기기 */
+    .header-nav {
+        display: none;
+    }
+
+    .header-right {
+        display: none;
+    }
+
+    /* 모바일 햄버거 메뉴 표시 */
+    .mobile-menu {
+        display: block;
+        width: 24px;
+        height: 24px;
+    }
+
+    /* 모바일 헤더 전체 */
+    .header {
+        width: auto;
+        height: 52px;
+        margin: 26px 18px 0;
+        top: 26px;
+        padding: 6px 14px;
+        border-radius: 16px;
+        box-sizing: border-box;
+    }
+
+    /* 모바일 YVR 로고 */
+    .header-left h1 {
+        font-size: 22px;
+    }
+
+    /* 모바일 Departures 영역 */
+    .departures {
+        margin: 59px 22px 0;
+    }
+
+    /* 모바일 비행기 아이콘 + 제목 */
+    .departures-title {
+        gap: 7px;
+    }
+
+    /* 모바일 비행기 아이콘 */
+    .departures-title img {
+        width: 38px;
+        height: 38px;
+    }
+
+    /* 모바일 Departures 제목 */
+    .departures-title h2 {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    /* 모바일 전광판 항목 제목 */
+    .flight-labels {
+        margin-top: 42px;
+        font-size: 13px;
+        font-weight: 500;
+        width: 100%;
+    }
+
+    /* 모바일 Time */
+    .flight-time {
+        width: 27%;
+    }
+
+    /* 모바일 Destination */
+    .flight-destination {
+        width: 55.59%;
+    }
+
+    /* 모바일 Status */
+    .flight-status {
+        width: 17.41%;
+    }
+
+    /* 모바일 전광판 이미지 간격 */
+    .flight-list {
+        margin-top: 7px;
+    }
+
+    /* 모바일에서 PC 전광판 숨기기 */
+    .flight-list .flight-pc {
+        display: none;
+    }
+
+    /* 모바일 전광판 이미지 표시 */
+    .flight-list .flight-mo {
+        display: block;
+        width: 316px;
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* 모바일 READY TO BOARD */
+    .boarding-title p {
+        font-size: 16px;
+        font-weight: 500;
+        margin: 0;
+    }
+
+    /* 모바일 VANCOUVER 제목 */
+    .boarding-title h2 {
+        font-size: 32px;
+        font-weight: bold;
+        margin: 0;
+    }
+
+    /* 모바일 탑승권 섹션 위치 */
+    .boarding {
+        margin-top: 72px;
+    }
+
+    /* 모바일 동그라미 크기와 테두리 */
+    .ticket-dots .dot {
+        width: 6px;
+        height: 6px;
+        border: 1px solid #ffffff;
+    }
+
+    /* 모바일에서 PC 배경 글자 숨기기 */
+    .vancouver-bg-left,
+    .vancouver-bg-right {
+        display: none;
+    }
+
+    /* 모바일 탑승권 배경 장식 */
+    .boarding-ornament {
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: auto;
+        top: 10px;
+        left: 0;
+        z-index: -1;
+    }
+
+    /* 모바일 탑승권 이미지 배치 */
+    .ticket-image {
+        margin-top: 30px;
+        gap: 0;
+    }
+
+    /* 모바일 탑승권 이미지 크기 */
+    .ticket-image img {
+        width: 210px;
+        height: 209px;
+    }
+
+    /* 모바일 좌우 화살표 숨기기 */
+    .ticket-image .arrow-left,
+    .ticket-image .arrow-right {
+        display: none;
+    }
+
+    /* 모바일 동그라미 위치 */
+    .ticket-dots {
+        margin-top: 30px;
+        gap: 3px;
+    }
+
+    /* 모바일 탑승권 하단 설명 숨기기 */
+    .boarding-description {
+        display: none;
+    }
+
 }
