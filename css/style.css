@@ -226,6 +226,49 @@ footer {
     height: 577px;
 }
 
+/* 탑승권 발권 영역 */
+.ticket-machine {
+    width: 581px;
+    position: relative;
+}
+
+/* 고정된 티켓 슬롯 */
+.ticket-machine .ticket-slot {
+    width: 581px;
+    height: 21px;
+    display: block;
+}
+
+/* 움직이는 티켓 영역 */
+.ticket-paper {
+    width: 440.78px;
+    margin: -5.61px auto 0;
+    overflow: hidden;
+}
+
+/* 흰색 탑승권 이미지 크기 */
+.ticket-paper img {
+    width: 440.78px;
+    height: 561.61px;
+}
+
+/* 탑승권 발권 애니메이션 */
+@keyframes ticket-print {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* 탑승권 애니메이션 적용 */
+.ticket-paper img {
+    animation: ticket-print 2.0s ease-out;
+}
+
+
 .ticket-image .arrow-left,
 .ticket-image .arrow-right {
     width: 100px;
@@ -353,6 +396,11 @@ footer {
 /* 설명 문구 기본 여백 제거 */
 .description-text {
     margin: 0;
+}
+
+/* PC에서 모바일 설명 문구 숨기기 */
+.boarding-description-mo {
+    display: none;
 }
 
 
@@ -518,16 +566,44 @@ footer {
         gap: 0;
     }
 
-    /* 모바일 탑승권 이미지 크기 */
-    .ticket-image img {
+    /* 모바일 탑승권 발권 영역 */
+    .ticket-machine {
         width: 210px;
-        height: 209px;
+    }
+
+    /* 모바일 티켓 슬롯 */
+    .ticket-machine .ticket-slot {
+        width: 210px;
+        height: 7.6px;
+    }
+
+    /* 모바일 흰색 티켓 영역 */
+    .ticket-paper {
+        width: 159.3px;
+        margin: -2px auto 0;
+    }
+
+    /* 모바일 흰색 티켓 이미지 */
+    .ticket-paper img {
+        width: 159.3px;
+        height: 203px;
     }
 
     /* 모바일 좌우 화살표 숨기기 */
     .ticket-image .arrow-left,
     .ticket-image .arrow-right {
         display: none;
+    }
+
+    /* 모바일 좌우 터치 영역 */
+    .prev-first,
+    .prev-second,
+    .prev-third,
+    .next-first,
+    .next-second,
+    .next-third {
+        flex: 1;
+        height: 209px;
     }
 
     /* 모바일 동그라미 위치 */
@@ -539,6 +615,24 @@ footer {
     /* 모바일 탑승권 하단 설명 숨기기 */
     .boarding-description {
         display: none;
+    }
+
+    /* 모바일 탑승권 하단 설명 */
+    .boarding-description-mo {
+        display: block;
+        width: 158px;
+        margin: 22px auto 0;
+        text-align: center;
+        font-family: "Pretendard Variable", sans-serif;
+        font-size: 8px;
+        font-weight: 300;
+        line-height: 1.25;
+        color: #ffffff;
+    }
+
+    /* 모바일 설명 문구 기본 여백 제거 */
+    .boarding-description-mo p {
+        margin: 0;
     }
 
 }
