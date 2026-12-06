@@ -1018,6 +1018,32 @@ footer {
     overflow: hidden;
 }
 
+/* 노트북 PC 화면에서 창문 크기 조정 */
+@media (min-width: 769px) and (max-width: 1600px) {
+    .window-list {
+        gap: 24px;
+    }
+
+    .window-card {
+        width: 320px;
+    }
+
+    .window-frame {
+        width: 320px;
+        height: 440px;
+    }
+
+    .window-inner {
+        width: 279px;
+        height: 388px;
+    }
+
+    .window-shade {
+        width: 279px;
+        height: 388px;
+    }
+}
+
 /* 장식용 창문 클릭 커서 제거 */
 .window-empty .window-frame {
     cursor: default;
@@ -3186,4 +3212,5 @@ footer {
     .boarding .ticket-dots {
         display: flex;
     }
+
 }

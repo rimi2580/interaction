@@ -1,0 +1,73 @@
+/* 노트북 PC용 VANCOUVER 3 일기장 */
+@media (min-width: 769px) and (max-width: 1600px) {
+    .album-diary {
+        margin-left: 24px;
+        margin-right: 24px;
+        justify-content: center;
+        gap: 24px;
+        zoom: 0.85;
+    }
+
+    .album-intro3 p {
+        width: calc(100vw - 100px);
+        max-width: 1400px;
+        font-size: 46px;
+        line-height: 1.2;
+        text-align: center;
+        margin: 0 auto;
+    }
+
+    /* 노트북 PC용 VANCOUVER 3 RELATED TRACKS */
+    .related-tracks3 {
+        zoom: 0.75;
+    }
+
+    /* 노트북 PC용 음악 여정 */
+    .journey-title {
+        font-size: 64px;
+        line-height: 88%;
+        text-align: center;
+    }
+
+    .journey-visual {
+        zoom: 0.75;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* 노트북 PC 메인 영역 높이 */
+    main {
+        min-height: auto;
+    }
+
+    /* 음악 여정과 푸터 사이 적정 간격 */
+    .music-journey {
+        padding-bottom: 120px;
+    }
+
+    /* 노트북 PC 창문 전체 축소 */
+    .window-list {
+        zoom: 0.8;
+    }
+
+    /* 노트북 PC VANCOUVER 1 관련 음악 카드 */
+    @media (min-width: 769px) and (max-width: 1600px) {
+
+        .track-window .track-list {
+            zoom: 0.85;
+        }
+
+    }
+
+    /* 노트북 PC VANCOUVER 1 전체 축소 */
+    .album-one {
+        zoom: 0.8;
+    }
+
+    /* 노트북 PC 배경 그라데이션 길이 유지 */
+    main {
+        min-height: auto;
+        background-size: 100% 10494px;
+        background-repeat: no-repeat;
+    }
+}
