@@ -8,6 +8,7 @@
     <title>Vancouver Archive | BIG Naughty</title>
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -18,9 +19,9 @@
         </div>
 
         <nav class="header-nav">
-            <span>Check-in</span>
-            <span>Journey</span>
-            <span>Archive</span>
+            <a href="#check-in">Check-in</a>
+            <a href="#journey">Journey</a>
+            <a href="#archive">Archive</a>
         </nav>
 
         <!-- 오른쪽 BOARDING 메뉴 -->
@@ -30,8 +31,17 @@
         </div>
 
         <!-- 모바일 햄버거 메뉴 -->
-        <img class="mobile-menu" src="images/menu-icon.png" alt="메뉴">
+        <input type="checkbox" id="mobile-menu-toggle">
 
+        <label for="mobile-menu-toggle" class="mobile-menu">
+            <img src="images/menu-icon.png" alt="메뉴">
+        </label>
+
+        <nav class="mobile-nav">
+            <a href="#check-in">Check-in</a>
+            <a href="#journey">Journey</a>
+            <a href="#archive">Archive</a>
+        </nav>
     </header>
     <main>
         <section class="departures">
@@ -49,16 +59,16 @@
             <div class="flight-list">
 
                 <!-- PC 전광판 이미지 -->
-                <img class="flight-pc" src="images/flight-list.png" alt="밴쿠버 출발 전광판">
+                <img class="flight-pc departure-glow" src="images/flight-list.png" alt="밴쿠버 출발 전광판">
 
                 <!-- 모바일 전광판 이미지 -->
-                <img class="flight-mo" src="images/flight-list-mo.png" alt="밴쿠버 모바일 출발 전광판">
+                <img class="flight-mo departure-glow" src="images/flight-list-mo.png" alt="밴쿠버 모바일 출발 전광판">
 
             </div>
         </section>
 
         <!-- 탑승권 섹션 -->
-        <section class="boarding">
+        <section class="boarding" id="check-in">
 
             <!-- 탑승권 선택 상태 -->
             <input type="radio" name="ticket" id="ticket1" checked>
@@ -129,6 +139,22 @@
                 <span class="dot dot-second"></span>
                 <span class="dot dot-third"></span>
             </div>
+            <!-- PC 탑승권 PRINT 버튼 -->
+            <div class="ticket-print-action">
+
+                <label for="ticket2" class="ticket-print-button print-first">
+                    <img src="images/print-text.png" alt="PRINT!">
+                </label>
+
+                <label for="ticket3" class="ticket-print-button print-second">
+                    <img src="images/print-text.png" alt="PRINT!">
+                </label>
+
+                <label for="ticket1" class="ticket-print-button print-third">
+                    <img src="images/print-text.png" alt="PRINT!">
+                </label>
+
+            </div>
 
             <!-- 탑승권 하단 설명 -->
             <div class="boarding-description">
@@ -144,7 +170,7 @@
         </section>
 
         <!-- VANCOUVER 1 앨범 소개 섹션 -->
-        <section class="album-one">
+        <section class="album-one" id="journey">
 
             <!-- 앨범 정보 영역 -->
             <div class="album-info">
@@ -177,7 +203,10 @@
                     <img class="album-lp" src="images/vancouver-lp.png" alt="LP">
 
                     <!-- 앨범 커버 -->
-                    <img class="album-cover" src="images/vancouver-cover.png" alt="낭만 앨범 커버">
+                    <a href="https://youtu.be/z1Ci3DSPs0s?si=NSkkGKLmIXCn27O7" target="_blank"
+                        rel="noopener noreferrer">
+                        <img class="album-cover" src="images/vancouver-cover.png" alt="낭만 앨범 커버">
+                    </a>
 
                     <!-- 앨범 장식 그래픽 -->
                     <img class="album-ornament" src="images/ornament-full.png" alt="">
@@ -186,21 +215,23 @@
                 <!-- 앨범 설명 -->
                 <div class="album-description">
 
-                    <p class="album-name">수록 앨범: EP 앨범 ‘낭만’의 수록곡</p>
+                    <p class="album-name">EP 앨범 ‘낭만’의 수록곡</p>
 
-                    <p class="album-story">곡 소개: 9살 때 처음 만나 오랜 기간 짝사랑했던 비연예인 친구를 향한 진솔한 마음을 담은 자작곡입니다.</p>
+                    <p class="album-story">9살 때 처음 만나 오랜 기간 짝사랑했던 비연예인 친구를 향한 진솔한 <br>
+                        마음을 담은 자작곡입니다.</p>
                 </div>
 
                 <!-- Playing 버튼 -->
-                <div class="playing-button">
+                <a class="playing-button" href="https://youtu.be/z1Ci3DSPs0s?si=NSkkGKLmIXCn27O7" target="_blank"
+                    rel="noopener noreferrer">
                     <span>Playing</span>
                     <img src="images/playing-arrow.png" alt="">
-                </div>
+                </a>
             </div>
 
         </section>
         <!-- VANCOUVER 1 관련 음악 섹션 -->
-        <section class="related-tracks">
+        <section class="related-tracks" id="related-tracks">
 
             <!-- 관련 음악 제목과 설명 -->
             <div class="related-header">
@@ -220,7 +251,8 @@
                     <!-- Number 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-number.jpg" alt="Number 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-number.jpg"
+                                alt="Number 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>Number</h3>
@@ -235,7 +267,8 @@
                     <!-- 정이라고 하자 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-jeong.jpg" alt="정이라고 하자 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-jeong.jpg"
+                                alt="정이라고 하자 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>정이라고 하자</h3>
@@ -250,7 +283,8 @@
                     <!-- Frank Ocean 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-frank-ocean.jpg" alt="Frank Ocean 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-frank-ocean.jpg"
+                                alt="Frank Ocean 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>Frank Ocean</h3>
@@ -265,7 +299,8 @@
                     <!-- 마침표 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-period.png" alt="마침표 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-period.png"
+                                alt="마침표 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>마침표,</h3>
@@ -280,7 +315,8 @@
                     <!-- #2021 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-2021.jpg" alt="#2021 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-2021.jpg"
+                                alt="#2021 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>#2021</h3>
@@ -295,7 +331,8 @@
                     <!-- Way U Are 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-wayuare.jpg" alt="Way U Are 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-wayuare.jpg"
+                                alt="Way U Are 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>Way U Are</h3>
@@ -310,7 +347,8 @@
                     <!-- Drivin' 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-dirvin.png" alt="Drivin' 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-dirvin.png"
+                                alt="Drivin' 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>Drivin'</h3>
@@ -325,7 +363,8 @@
                     <!-- Number 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-number.jpg" alt="Number 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-number.jpg"
+                                alt="Number 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>Number</h3>
@@ -340,7 +379,8 @@
                     <!-- 정이라고 하자 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-jeong.jpg" alt="정이라고 하자 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-jeong.jpg"
+                                alt="정이라고 하자 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>정이라고 하자</h3>
@@ -355,7 +395,8 @@
                     <!-- Frank Ocean 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-frank-ocean.jpg" alt="Frank Ocean 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-frank-ocean.jpg"
+                                alt="Frank Ocean 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>Frank Ocean</h3>
@@ -370,7 +411,8 @@
                     <!-- 마침표 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-period.png" alt="마침표 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-period.png"
+                                alt="마침표 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>마침표,</h3>
@@ -385,7 +427,8 @@
                     <!-- #2021 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-2021.jpg" alt="#2021 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-2021.jpg"
+                                alt="#2021 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>#2021</h3>
@@ -400,7 +443,8 @@
                     <!-- Way U Are 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-wayuare.jpg" alt="Way U Are 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-wayuare.jpg"
+                                alt="Way U Are 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>Way U Are</h3>
@@ -415,7 +459,8 @@
                     <!-- Drivin' 카드 -->
                     <div class="track-card">
 
-                        <img class="track-cover" src="images/track-dirvin.png" alt="Drivin' 앨범 커버">
+                        <div class="track-cover-frame"><img class="track-cover" src="images/track-dirvin.png"
+                                alt="Drivin' 앨범 커버"></div>
 
                         <div class="track-info">
                             <h3>Drivin'</h3>
@@ -433,7 +478,7 @@
         </section>
 
         <!-- VANCOUVER 2 앨범 소개 섹션 -->
-        <section class="album-two">
+        <section class="album-two" id="vancouver2">
 
             <!-- 앨범 정보 영역 -->
             <div class="album-info">
@@ -460,19 +505,6 @@
                     </div>
 
                 </div>
-                <!-- VANCOUVER 2 앨범 설명 -->
-                <div class="album-description">
-
-                    <p class="album-name">
-                        수록 앨범: 디지털 싱글 앨범발매 후 &lt;ICN &gt; YVR&gt;에 수록
-                    </p>
-
-                    <p class="album-story">
-                        곡 소개: 처음으로 편도가 아닌 사랑 노래를 내니 기분이 이상하네요.<br>
-                        첫사랑은 이루어진다!
-                    </p>
-
-                </div>
 
                 <!-- VANCOUVER 2 그래픽 영역 -->
                 <div class="album-visual2">
@@ -493,14 +525,422 @@
                     <div class="album-card2">
 
                         <!-- 밴쿠버2 앨범 커버 -->
-                        <img class="album-cover2" src="images/vancouver2-cover.jpeg" alt="Vancouver 2">
+                        <div class="album-cover-frame2">
+                            <a href="https://youtu.be/xmX5lqVBH1s?si=8D8Kwxt_T3z1-l8h" target="_blank"
+                                rel="noopener noreferrer">
+                                <img class="album-cover2" src="images/vancouver2-cover.jpeg" alt="Vancouver 2">
+                            </a>
+                        </div>
+                        <p class="album-card-name">Vancouver 2</p>
 
                         <!-- Playing 버튼 -->
-                        <div class="playing-button">
+                        <a class="playing-button" href="https://youtu.be/xmX5lqVBH1s?si=8D8Kwxt_T3z1-l8h"
+                            target="_blank" rel="noopener noreferrer">
                             <span>Playing</span>
                             <img src="images/playing-arrow.png" alt="">
+                        </a>
+
+                    </div>
+
+                </div>
+                <!-- VANCOUVER 2 앨범 설명 -->
+                <div class="album-description">
+
+                    <p class="album-name">
+                        디지털 싱글 앨범발매 후 &lt;ICN &gt; YVR&gt;에 수록
+                    </p>
+
+                    <p class="album-story">
+                        처음으로 편도가 아닌 사랑 노래를 내니 기분이 이상하네요.<br>
+                        첫사랑은 이루어진다!
+                    </p>
+
+                </div>
+            </div>
+
+        </section>
+        <!-- VANCOUVER 2 관련 음악 섹션 -->
+        <section class="related-tracks2">
+
+            <!-- 관련 음악 제목 영역 -->
+            <div class="related-header2">
+                <h2>RELATED TRACKS</h2>
+                <p>눌러보세요. 새로운 여행이 시작됩니다.</p>
+            </div>
+
+            <!-- 비행기 창문 카드 영역 -->
+            <div class="window-list">
+
+                <!-- 왼쪽 장식용 창문 -->
+                <div class="window-card window-empty">
+                    <div class="window-frame">
+                        <div class="window-inner">
+                            <div class="window-shade"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 빠삐용 창문 카드 -->
+                <div class="window-card">
+
+                    <input type="checkbox" id="window1">
+
+                    <label for="window1" class="window-frame">
+
+                        <div class="window-inner">
+                            <img src="images/track-papillon.jpg" alt="빠삐용">
+                            <div class="window-shade"></div>
                         </div>
 
+                    </label>
+
+                    <div class="window-name">빠삐용,</div>
+
+                </div>
+                <!-- 은닉 창문 카드 -->
+                <div class="window-card">
+
+                    <input type="checkbox" id="window2">
+
+                    <label for="window2" class="window-frame">
+
+                        <div class="window-inner">
+                            <img src="images/track-hidden.jpg" alt="은닉">
+                            <div class="window-shade"></div>
+                        </div>
+
+                    </label>
+
+                    <div class="window-name">은닉</div>
+
+                </div>
+
+                <!-- 연착 창문 카드 -->
+                <div class="window-card">
+
+                    <input type="checkbox" id="window3">
+
+                    <label for="window3" class="window-frame">
+
+                        <div class="window-inner">
+                            <img src="images/track-delay.jpg" alt="연착">
+                            <div class="window-shade"></div>
+                        </div>
+
+                    </label>
+
+                    <div class="window-name">연착</div>
+
+                </div>
+
+                <!-- 오른쪽 장식용 창문 -->
+                <div class="window-card window-empty">
+                    <div class="window-frame">
+                        <div class="window-inner">
+                            <div class="window-shade"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- VANCOUVER 3 앨범 소개 섹션 -->
+        <section class="album-three" id="vancouver3">
+
+            <!-- 노란색 종이 배경 장식 -->
+            <img class="diary-notes" src="images/diary-notes.png" alt="">
+
+            <!-- VANCOUVER 3 도트 사운드 웨이브 -->
+            <div class="diary-wave-window">
+                <div class="diary-wave-track">
+                    <img src="images/vancouver2-wave.png" alt="">
+                    <img src="images/vancouver2-wave.png" alt="">
+                    <img src="images/vancouver2-wave.png" alt="">
+                    <img src="images/vancouver2-wave.png" alt="">
+                    <img src="images/vancouver2-wave.png" alt="">
+                    <img src="images/vancouver2-wave.png" alt="">
+                </div>
+            </div>
+
+            <!-- VANCOUVER 3 상단 소개 영역 -->
+            <div class="album-intro3">
+
+                <img class="album-title3" src="images/vancouver-title3.png" alt="VANCOUVER 3">
+
+                <!-- 모바일 VANCOUVER 3 발매 연도 -->
+                <div class="album-mobile-year3">
+                    <img src="images/calendar-black.png" alt="">
+                    <span>2026</span>
+                </div>
+
+                <p>
+                    The Vancouver series began as a story of love confessions,<br>
+                    written like pages from an artist’s personal diary.
+                </p>
+
+            </div>
+
+            <!-- VANCOUVER 3 일기장 영역 -->
+            <div class="album-diary">
+
+                <!-- 흰색 일기장 -->
+                <div class="diary-pages">
+                    <!-- 일기장 중앙 종이 경계선 -->
+                    <img class="diary-line" src="images/diary-line.png" alt="">
+
+                    <!-- 모바일 일기장 영어 소개 문구 -->
+                    <p class="diary-intro-mobile">
+                        <span>The Vancouver series</span>
+                        <span>began as a story of love</span>
+                        <span>confessions, written like</span>
+                        <span>pages from an artist’s</span>
+                        <span>personal diary.</span>
+                    </p>
+
+                    <!-- VANCOUVER 3 연도 및 별 -->
+                    <div class="diary-meta">
+
+                        <span class="diary-year">2026</span>
+
+                        <div class="diary-stars">
+                            <img src="images/album-stars-black.png" alt="">
+                            <img src="images/album-stars-black.png" alt="">
+                            <img src="images/album-stars-black.png" alt="">
+                            <img src="images/album-stars-black.png" alt="">
+                            <img src="images/album-stars-black.png" alt="">
+                            <img src="images/album-stars-black.png" alt="">
+                        </div>
+
+                    </div>
+
+                    <!-- VANCOUVER 3 앨범 설명 -->
+                    <div class="diary-description">
+
+                        <p class="diary-release">유튜브 공개</p>
+
+                        <p class="diary-story">
+                            9살에 처음 만나 24살에 결혼하게 되었습니다.<br class="diary-br-mobile">
+                            언제나 저에게 큰 영감이 되어준<br class="diary-br-pc">
+                            우주에게 그리고 그것들을 사랑해주시는<br class="diary-br-mobile">
+                            여러분들께 진심으로 감사합니다.
+                        </p>
+
+                    </div>
+
+                    <!-- VANCOUVER 3 유튜브 영상 썸네일 -->
+                    <a href="https://youtu.be/9LJn-arv0kk?si=iuNjwFjWeQ8bhoaQ" target="_blank"
+                        rel="noopener noreferrer">
+                        <img class="diary-video" src="images/vancouver3-video.png" alt="Vancouver 3">
+                    </a>
+
+                    <!-- VANCOUVER 3 오른쪽 사진 콜라주 -->
+                    <div class="diary-collage">
+
+                        <img class="diary-photo1" src="images/diary-photo1.png" alt="">
+                        <img class="diary-photo1 diary-photo-mobile" src="images/diary-photo1-mo.png" alt="">
+
+                        <img class="diary-photo2" src="images/diary-photo2.png" alt="">
+
+                        <img class="diary-photo3" src="images/diary-photo3.png" alt="">
+
+                        <img class="diary-photo4" src="images/diary-photo4.png" alt="">
+
+                        <img class="diary-photo5" src="images/diary-photo5.png" alt="">
+
+                        <img class="diary-photo6" src="images/diary-photo6.png" alt="">
+                        <img class="diary-photo6 diary-photo-mobile" src="images/diary-photo6-mo.png" alt="">
+
+                    </div>
+
+                </div>
+
+                <!-- VANCOUVER 3 Playing 버튼 -->
+                <a class="playing-button playing-button3" href="https://youtu.be/9LJn-arv0kk?si=iuNjwFjWeQ8bhoaQ"
+                    target="_blank" rel="noopener noreferrer">
+                    <span>Playing</span>
+                    <img src="images/playing-arrow-black.png" alt="">
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- VANCOUVER 3 관련 음악 섹션 -->
+        <section class="related-tracks3">
+
+
+            <h2>RELATED TRACKS</h2>
+
+            <!-- 모바일 관련 음악 설명 -->
+            <p class="related-description3">
+                세 번의 여정, 하나의 이야기.<br>
+                밴쿠버에서의 마지막 여행을 마칩니다.
+            </p>
+
+            <!-- VANCOUVER 3 관련 음악 콘텐츠 -->
+            <div class="related-content3">
+
+                <!-- 앨범 커버와 LP판 -->
+                <div class="related-visual3">
+
+                    <img class="related-lp3" src="images/vancouver3-lp.png" alt="">
+
+                    <img class="related-cover3" src="images/vancouver3-cover.png" alt="">
+
+                </div>
+
+                <!-- VANCOUVER 3 관련 음악 목록 -->
+                <div class="related-slider3">
+
+                    <!-- 관련 음악 페이지 전환 -->
+                    <input type="radio" name="related-page" id="related-page1" checked>
+                    <input type="radio" name="related-page" id="related-page2">
+                    <input type="radio" name="related-page" id="related-page3">
+                    <div class="related-navigation3">
+
+                        <div class="related-list3 related-page1">
+
+                            <!-- SUPERSTAR -->
+                            <div class="related-item3">
+                                <img src="images/track-superstar.png" alt="SUPERSTAR">
+
+                                <div class="related-text3">
+                                    <h3>SUPERSTAR</h3>
+                                    <p>PURPLE TAPE</p>
+                                    <p class="related-song-description3">
+                                        무대 위 슈퍼스타처럼 빛나는 상대에게 느끼는 설렘과 강한 끌림을 표현한 노래
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- 노스탈지아 -->
+                            <div class="related-item3">
+                                <img src="images/track-nostalgia.png" alt="노스탈지아">
+
+                                <div class="related-text3">
+                                    <h3>노스탈지아</h3>
+                                    <p>싱글</p>
+                                    <p class="related-song-description3">
+                                        선택하지 않은 삶에 대한 후회를 지나, 지금의 자신을 받아들이는 노래
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- 왜 나만 -->
+                            <div class="related-item3">
+                                <img src="images/track-whyme.png" alt="왜 나만">
+
+                                <div class="related-text3">
+                                    <h3>왜 나만</h3>
+                                    <p>호프풀 로맨틱</p>
+                                    <p class="related-song-description3">
+                                        자신만 받아주지 않는 상대에게 묻는 애타는 짝사랑의 노래
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- 관련 음악 두 번째 페이지 -->
+                        <div class="related-list3 related-page2">
+
+                            <div class="related-item3">
+                                <img src="images/track-whyme.png" alt="처음이라 했잖아">
+                                <div class="related-text3">
+                                    <h3>처음이라 했잖아</h3>
+                                    <p>호프풀 로맨틱</p>
+                                    <p class="related-song-description3">
+                                        처음 경험한 사랑의 설렘과 서툰 감정을 담은 노래
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="related-item3">
+                                <img src="images/track-mmm.png" alt="MMM">
+                                <div class="related-text3">
+                                    <h3>MMM</h3>
+                                    <p>+</p>
+                                    <p class="related-song-description3">
+                                        좋아하는 상대를 향한 마음을 감각적으로 표현한 노래
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="related-item3">
+                                <img src="images/track-instalove.png" alt="INSTALOVE">
+                                <div class="related-text3">
+                                    <h3>INSTALOVE</h3>
+                                    <p>PINK TAPE</p>
+                                    <p class="related-song-description3">
+                                        SNS 속 과시적인 사랑을 풍자하며 자신만의 사랑을 이야기하는 노래
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- 관련 음악 세 번째 페이지 -->
+                        <div class="related-list3 related-page3">
+
+                            <div class="related-item3">
+                                <img src="images/track-dominic.png" alt="Dominic Fike">
+                                <div class="related-text3">
+                                    <h3>Dominic Fike</h3>
+                                    <p>ICN &gt; YVR</p>
+                                    <p class="related-song-description3">
+                                        연인이 좋아하는 가수의 이름을 빌려 사랑을 향한 헌신을 표현한 노래
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="related-item3">
+                                <img src="images/track-whyme.png" alt="Love Letter">
+                                <div class="related-text3">
+                                    <h3>Love Letter</h3>
+                                    <p>호프풀 로맨틱</p>
+                                    <p class="related-song-description3">
+                                        사랑하는 사람에게 전하고 싶은 진심을 편지처럼 담은 노래
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="related-item3">
+                                <img src="images/track-1030.png" alt="10시 반 크리스피 앞">
+                                <div class="related-text3">
+                                    <h3>10시 반 크리스피 앞</h3>
+                                    <p>10시 반 러비더비</p>
+                                    <p class="related-song-description3">
+                                        일상 속 특별했던 만남과 사랑의 순간을 담은 노래
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- 오른쪽 전환 화살표 -->
+                        <!-- 첫 번째 페이지에서 두 번째 페이지로 -->
+                        <label class="related-next1" for="related-page2">
+                            <img class="related-arrow3" src="images/arrow-right-black.png" alt="다음">
+                        </label>
+
+                        <!-- 두 번째 페이지에서 세 번째 페이지로 -->
+                        <label class="related-next2" for="related-page3">
+                            <img class="related-arrow3" src="images/arrow-right-black.png" alt="다음">
+                        </label>
+
+                        <!-- 세 번째 페이지에서 첫 번째 페이지로 -->
+                        <label class="related-next3" for="related-page1">
+                            <img class="related-arrow3" src="images/arrow-right-black.png" alt="다음">
+                        </label>
+
+                    </div>
+
+                    <!-- 페이지 도트 -->
+                    <div class="related-dots3">
+                        <span class="related-dot3 dot-page1"></span>
+                        <span class="related-dot3 dot-page2"></span>
+                        <span class="related-dot3 dot-page3"></span>
                     </div>
 
                 </div>
@@ -508,7 +948,193 @@
 
         </section>
 
+        <!-- 점선 구분선 -->
+        <div class="dashed-divider"></div>
+
+        <!-- 마지막 음악 여정 섹션 -->
+        <section class="music-journey" id="archive">
+
+            <h2 class="journey-title">
+                ONE CITY<br>
+                MANY SONGS<br>
+                A JOURNEY OF EMOTIONS.
+            </h2>
+
+            <!-- 음악 여정 이미지 영역 -->
+            <div class="journey-visual">
+
+                <!-- 원형 앨범과 지구본 -->
+                <div class="journey-wheel">
+                    <img class="journey-albums" src="images/journey-wheel.png" alt="">
+                    <img class="journey-earth" src="images/journey-earth.png" alt="">
+                </div>
+
+                <!-- 주변 앨범 사진 -->
+                <img class="journey-photo1" src="images/journey-photo1.png" alt="">
+                <img class="journey-photo2" src="images/journey-photo2.png" alt="">
+                <img class="journey-photo3" src="images/journey-photo3.png" alt="">
+
+            </div>
+
+        </section>
+
     </main>
+
+    <!-- 푸터 -->
+    <footer>
+
+        <div class="footer-inner">
+
+            <!-- 왼쪽 로고 -->
+            <h2 class="footer-logo">BIG Naughty</h2>
+
+            <!-- 오른쪽 콘텐츠 -->
+            <div class="footer-content">
+
+                <!-- 메뉴 영역 -->
+                <div class="footer-links">
+
+                    <div class="footer-menu">
+                        <h3>NAVIGATION</h3>
+                        <a href="#check-in">Check - in</a>
+                        <a href="#journey">Journey</a>
+                        <a href="#archive">Archive</a>
+                        <a href="#">Back to top</a>
+                    </div>
+
+                    <div class="footer-menu">
+                        <h3>TRACKS</h3>
+                        <a href="#journey">Vancouver</a>
+                        <a href="#vancouver2">Vancouver 2</a>
+                        <a href="#vancouver3">Vancouver 3</a>
+                        <a href="#related-tracks">Related tracks</a>
+                    </div>
+
+                    <div class="footer-menu">
+                        <h3>SOURCE</h3>
+                        <a href="https://youtube.com/@t.h.e.g.e.r.m.a.n.s?si=qLzscybCKJwJKpBb" target="_blank"
+                            rel="noopener noreferrer">Youtube</a>
+
+                        <a>Instagram</a>
+
+                        <a href="https://music.apple.com/kr/artist/big-naughty/1478391105" target="_blank"
+                            rel="noopener noreferrer">Apple
+                            music</a>
+
+                        <a href="https://open.spotify.com/intl-ko/artist/1KqTeSB6Btq3D6StbKv3Uz" target="_blank"
+                            rel="noopener noreferrer">Spotify</a>
+                    </div>
+
+                </div>
+
+                <!-- 푸터 하단 -->
+                <div class="footer-bottom">
+
+                    <div class="footer-social">
+                        <a href="https://youtube.com/@t.h.e.g.e.r.m.a.n.s?si=qLzscybCKJwJKpBb" target="_blank"
+                            rel="noopener noreferrer">
+                            <img src="images/footer-youtube.png" alt="Youtube">
+                        </a>
+                        <img src="images/footer-facebook.png" alt="Facebook">
+                        <img src="images/footer-instagram.png" alt="Instagram">
+                    </div>
+
+                    <p class="footer-copyright">
+                        © 2026 BIG NAUGHTY VANCOUVER ARCHIVE / STUDENT PROJECT
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 모바일 전용 푸터 -->
+        <div class="footer-mobile">
+
+            <div class="footer-mobile-menus">
+
+                <!-- NAVIGATION -->
+                <div class="footer-mobile-menu">
+                    <input type="checkbox" id="footer-nav">
+
+                    <label for="footer-nav">
+                        NAVIGATION
+                        <img src="images/footer-chevron.png" alt="">
+                    </label>
+
+                    <div class="footer-mobile-list">
+                        <a href="#check-in">Check - in</a>
+                        <a href="#journey">Journey</a>
+                        <a href="#archive">Archive</a>
+                        <a href="#">Back to top</a>
+                    </div>
+                </div>
+
+                <!-- TRACKS -->
+                <div class="footer-mobile-menu">
+                    <input type="checkbox" id="footer-tracks">
+
+                    <label for="footer-tracks">
+                        TRACKS
+                        <img src="images/footer-chevron.png" alt="">
+                    </label>
+
+                    <div class="footer-mobile-list">
+                        <a href="#journey">Vancouver</a>
+                        <a href="#vancouver2">Vancouver 2</a>
+                        <a href="#vancouver3">Vancouver 3</a>
+                        <a href="#related-tracks">Related tracks</a>
+                    </div>
+                </div>
+
+                <!-- SOURCE -->
+                <div class="footer-mobile-menu">
+                    <input type="checkbox" id="footer-source">
+
+                    <label for="footer-source">
+                        SOURCE
+                        <img src="images/footer-chevron.png" alt="">
+                    </label>
+
+                    <div class="footer-mobile-list">
+                        <a href="https://youtube.com/@t.h.e.g.e.r.m.a.n.s?si=qLzscybCKJwJKpBb" target="_blank"
+                            rel="noopener noreferrer">Youtube</a>
+                        <a>Instagram</a>
+                        <a href="https://music.apple.com/kr/artist/big-naughty/1478391105" target="_blank"
+                            rel="noopener noreferrer">Apple
+                            music</a>
+                        <a href="https://open.spotify.com/intl-ko/artist/1KqTeSB6Btq3D6StbKv3Uz" target="_blank"
+                            rel="noopener noreferrer">Spotify</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 모바일 SNS 아이콘 -->
+            <div class="footer-mobile-social">
+                <a href="https://youtube.com/@t.h.e.g.e.r.m.a.n.s?si=qLzscybCKJwJKpBb" target="_blank"
+                    rel="noopener noreferrer">
+                    <img src="images/footer-youtube.png" alt="Youtube">
+                </a>
+                <img src="images/footer-facebook.png" alt="Facebook">
+                <img src="images/footer-instagram.png" alt="Instagram">
+            </div>
+
+            <!-- 모바일 푸터 하단 -->
+            <div class="footer-mobile-bottom">
+                <h2>BIG Naughty</h2>
+
+                <p>
+                    © 2026 BIG NAUGHTY<br>
+                    VANCOUVER ARCHIVE /<br>
+                    STUDENT PROJECT
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
 
 </body>
 
